@@ -17,7 +17,10 @@ Mumbai, since November 2024. [Shikha](https://shikha.ai) is an EdTech initiative
 - **One typed frontend:** merged separate apps into one Next.js monorepo with an API client generated from the backend, so a backend change that breaks the frontend fails CI.
 - **Faster courses:** cut course loading from 8-12 queries to one, with a test that fails if a second query ever comes back.
 - **Deploys:** moved 12 projects to GitHub Actions, so six engineers ship from one paid Vercel seat. That saves about $1,200 a year.
-- **Offline-safe recording:** built for 50 rural schools, so class audio isn't lost when the internet drops.
+- **Android app:** built the app for Sakhee, our AI teacher coach, on my own in React Native and shipped it to the [Play Store](https://play.google.com/store/apps/details?id=com.sakhee).
+- **Offline-safe recording:** built for 50 rural schools, so class audio isn't lost when the internet drops. Also found and fixed a silent bug that deleted recordings on Android before they were ever uploaded.
+
+Colleagues have published two peer-reviewed papers on the platform: [CELDA 2025](https://doi.org/10.33965/celda2025_202509l042) and [Springer CCIS 2026](https://doi.org/10.1007/978-3-032-29791-4_25). They wrote the papers. My part is the engineering.
 
 ## Selected projects
 
@@ -43,4 +46,4 @@ Mumbai, since November 2024. [Shikha](https://shikha.ai) is an EdTech initiative
 
 ## Tools I use most
 
-LLM evaluation, structured outputs, prompt engineering, OpenAI and Gemini APIs, Python, FastAPI, PostgreSQL, SQLAlchemy, Redis, TypeScript, React, Next.js, Docker, Terraform, GitHub Actions, GCP
+LLM evaluation, structured outputs, prompt engineering, RAG, AI agents, LangChain, LangGraph, OpenAI and Gemini APIs, Python, FastAPI, PostgreSQL, SQLAlchemy, Redis, TypeScript, React, Next.js, React Native, Docker, Terraform, GitHub Actions, GCP
