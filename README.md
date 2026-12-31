@@ -42,7 +42,7 @@ Colleagues have published two peer-reviewed papers on the platform: [CELDA 2025]
 
 **Open source:** mentored 41 contributors at Social Summer of Code 2026, and had two pull requests merged into AlgoFi during Social Winter of Code 2026.
 
-**Education:** MCA in AI and Machine Learning, IIIT Ranchi (2024-2026). Full stack web development, Masai School (2022-2023). B.Sc. Mathematics (Honours), Munger University (2019-2022).
+**Education:** MCA in AI and Machine Learning, IIIT Ranchi (in progress, 2026-2028). Full stack web development, Masai School (2022-2023). B.Sc. Mathematics (Honours), Munger University (2019-2022).
 
 ## Tools I use most
 
