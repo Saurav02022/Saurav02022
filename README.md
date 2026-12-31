@@ -1,116 +1,46 @@
 # Saurav Kumar
 
-I am an AI engineer in Mumbai with 3+ years on production LLM systems. I run those systems in production and I build the whole product around them.
+Software Engineer, Applied AI. I took an AI reviewer from 52% to 81% agreement with teachers, then built the release gate that blocks any change dropping it below 78%.
 
-I came to the AI work from full stack work on the same products, so I still build the whole thing: Python, FastAPI, TypeScript, React, Next.js and PostgreSQL.
+[Portfolio](https://saurav02022.github.io) | [LinkedIn](https://linkedin.com/in/saurav02022) | [Email](mailto:sk729584@gmail.com)
 
-I am open to AI Engineer, Applied AI Engineer, GenAI Engineer, Forward Deployed Engineer and Software Engineer II roles.
+## Now: Software Engineer at Shikha Learning Labs
 
-Email: [sk729584@gmail.com](mailto:sk729584@gmail.com)  
-Portfolio: [saurav02022.github.io](https://saurav02022.github.io)  
-LinkedIn: [linkedin.com/in/saurav02022](https://linkedin.com/in/saurav02022)
+Mumbai, since November 2024. [Shikha](https://shikha.ai) is an EdTech initiative of the Shantilal Shanghvi Foundation. Our products are used across 117 schools, and I'm the only engineer on 4 of the 10.
 
-## What I Do
+- **AI reviewer:** takes the first pass on 5,200+ student submissions a month. Agreement with teachers went from 52% to 81% on a 1,400-submission evaluation set, cutting first-pass review work by 64%.
+- **Release gate:** any prompt or model change is blocked when agreement falls below 78% or the teacher override rate crosses 18%.
+- **Classroom audio feedback:** FastAPI workers and Redis queues handle 430+ recordings a week for 215 teachers. A mentor's review of one class went from about 60 minutes to 5-10.
+- **LLM cost:** cut repeat spend by 38% by caching results on the scores, prompt version and model.
+- **Platform:** moved nine backend domains onto async PostgreSQL, turning a course import of about 160 sequential calls into one bulk write. Brought the live GCP setup under Terraform with no downtime, then built nine CI/CD pipelines so every service deploys the same way.
+- **Access control:** moved user roles and permissions into the login token, which removed a cross-region lookup from every request and closed access gaps found in an audit.
+- **One typed frontend:** merged separate apps into one Next.js monorepo with an API client generated from the backend, so a backend change that breaks the frontend fails CI.
+- **Faster courses:** cut course loading from 8-12 queries to one, with a test that fails if a second query ever comes back.
+- **Deploys:** moved 12 projects to GitHub Actions, so six engineers ship from one paid Vercel seat. That saves about $1,200 a year.
+- **Offline-safe recording:** built for 50 rural schools, so class audio isn't lost when the internet drops.
 
-- Build LLM systems that make a real decision, so a person checks the output instead of producing all of it.
-- Measure what the model decides against human judgement, and gate every change on that number.
-- Keep LLM cost and latency down with response caching and queued inference.
-- Build the whole stack around it on FastAPI, PostgreSQL, Redis and Next.js, including CI/CD and deployment.
-- Build offline-safe flows for schools where the internet is weak, so nothing is lost when the connection drops.
+## Selected projects
 
-## Current Work: Shikha Learning Labs
+| Project | What it does | Worth looking at |
+| --- | --- | --- |
+| [customer-pulse](https://github.com/Saurav02022/customer-pulse) | Reads a customer's history and says whether anything needs doing now, with every AI statement linked to its source note | Tested on 22 cases, three times each: 63 of 66 runs passed, and [the misses are written up](https://github.com/Saurav02022/customer-pulse/blob/main/docs/AI_EVALUATION_RESULTS.md). It followed none of the instructions I hid in the notes |
+| [claims-processing-system](https://github.com/Saurav02022/claims-processing-system) | Decides what each line of a health insurance claim should pay, and why | Payout rules are plain Python, separate from the web framework. 74 tests, 64 of which need no database |
+| [rto-shield](https://github.com/Saurav02022/rto-shield) | Confirms a cash-on-delivery order with an AI voice call before it ships | Repeated webhooks for the same call can't ship a second parcel. 33 tests |
+| [Compensation-Hub](https://github.com/Saurav02022/Compensation-Hub) | Answers pay questions in plain English over a 10,000-employee dataset | The model writes SQL, but it only runs after a parser checks it, and only read-only |
+| [ai-interview](https://github.com/Saurav02022/ai-interview) | Mock interviews over video, with transcripts and written feedback | A repeated payment message never pays the interviewer twice |
+| [resume-builder](https://github.com/Saurav02022/resume-builder) | Tailors a resume to one job and shows every change side by side | The model has to fill a fixed schema, or the call fails. Same resume and job, same rewrite |
 
-[Shikha Learning Labs](https://shikha.ai) is an EdTech initiative of the Shantilal Shanghvi Foundation. We build digital products for schools, teachers, students, principals and school admins.
+## Before this
 
-I work as an AI Software Engineer. Our products are used across 117 schools. I am the sole engineer for 4 of 10 web products and I also work on shared parts of the platform.
+**Full Stack Developer at Nuveb**, May 2023 to September 2024. A video platform for creators.
 
-My work includes:
+- Built the creator portal used by 10,000+ creators: upload, publishing, scheduling and earnings.
+- Cut load time on key pages from 8.5 to 2.5 seconds for 50,000+ monthly users.
 
-- Built a rubric-scored analyser that takes the first pass on 5,200+ student submissions a month, scored against per-class, per-subject rubrics. It returns approve, reject or a comment, so teachers cross-check instead of reading every one. First-pass teacher review work is down 64%.
-- Measure that analyser against teacher judgement instead of assuming it is right. Agreement went from 52% to 81% on a 1,400-submission evaluation set.
-- Set up an evaluation gate for LLM releases. Any prompt or model change is blocked when agreement falls below 78% or the teacher override rate crosses 18%, so regressions are caught before they reach teachers.
-- Built the AI feedback workflow for classroom audio on FastAPI workers and Redis queues, with retries and idempotent writes. It carries 430+ recordings a week for 215 teachers and brings a mentor's review of one class from around 60 minutes to 5-10 minutes.
-- Cut repeat LLM spend by 38% across 3,200+ cached results with a response cache keyed on a SHA-256 hash of the scores, the prompt version and the model, so a result is recomputed only when one of those changes.
-- Migrated nine backend domains off the Supabase SDK onto async PostgreSQL with SQLAlchemy, asyncpg and Alembic, moving the database RPC logic into application code and cutting a course import from about 160 sequential calls to one atomic bulk write.
-- Collapsed LMS course retrieval from 8 to 12 sequential queries into a single set-based read, writing characterization tests before the refactor and pinning the result with a query-count test that fails if a second query appears.
-- Moved multi-tenant authorization into a Supabase custom access-token hook that resolves organization, role and workspace permissions into JWT claims. That removed a cross-region profile read from every request and closed organization-scoping gaps an access audit had found.
-- Merged the separate frontend applications into one typed Next.js monorepo with shared authentication and a shared component library, generating the TypeScript API client from the backend's OpenAPI schema so a backend change that breaks the frontend fails CI.
-- Brought the live GCP estate under Terraform with no downtime, writing import blocks for VPC, IAM, service accounts, Secret Manager, Redis, Artifact Registry and Cloud Scheduler, then built nine CI/CD pipelines so every service deploys the same way to development and production.
-- Moved the team to token-based deploys from GitHub Actions across 12 projects, so six engineers ship from one paid Vercel seat and we save about $1,200 a year.
-- Built offline-safe recording with IndexedDB for around 50 rural schools, so no class audio is lost when the connection drops.
-- Built shared UI components, single login and role-based access used across products, so everyone gets the right access.
+**Open source:** mentored 41 contributors at Social Summer of Code 2026, and had two pull requests merged into AlgoFi during Social Winter of Code 2026.
 
-## Research Connected To My Product Work
+**Education:** MCA in AI and Machine Learning, IIIT Ranchi (2024-2026). Full stack web development, Masai School (2022-2023). B.Sc. Mathematics (Honours), Munger University (2019-2022).
 
-Two research papers from the Shikha team are connected to products I built or worked on.
+## Tools I use most
 
-These papers were written by Shikha's founder, product managers, researchers and wider team members. I am not listing myself as an author. My connection is through the engineering and product work behind these tools.
-
-- [AI-Human Synergy: Using Design Thinking to Build for and with Teachers](https://doi.org/10.1007/978-3-032-29791-4_25)  
-  Related to our AI teacher workflow and multi-assistant platform for teachers.
-
-- [Conversations for Learning: Designing Personified Historical Chatbots to Enhance Critical Thinking in K-12 Students](https://doi.org/10.33965/celda2025_202509l042)  
-  Related to AI chatbot work for K-12 learning and student questioning.
-
-## Previous Work: Nuveb
-
-Nuveb is an open OTT network for creators. It helps creators publish video content and earn from it without depending only on large platforms.
-
-I worked as a Full Stack Developer across the viewer-facing OTT platform and the creator side of the product.
-
-My work included:
-
-- Built the creator portal for this open OTT video network, used by 10,000+ creators, covering multi-step video upload, publishing, scheduling, earnings views and payment-status tracking.
-- Took key viewer-app page load from 8.5 seconds to 2.5 for 50,000+ monthly users by profiling LCP and FCP and splitting rendering: personalised routes server-side, browse pages static.
-- Cut interaction delay on image-heavy pages by 42% across a 10,000-item catalogue by reworking image loading, rendering behaviour and the frontend's use of Sharp-backed image APIs.
-
-## Projects
-
-- [rto-shield](https://github.com/Saurav02022/rto-shield)  
-  An ops console where an AI voice call confirms a cash-on-delivery order before it ships, resolving each completed call into one of six order states. The provider reports the same call up to three times, so one idempotent mutator keyed on the call ID decides the order state and a repeat can never ship a second parcel. 33 tests cover retries, repeat callbacks and state transitions, at 91% coverage of the core order flow.
-
-- [claims-processing-system](https://github.com/Saurav02022/claims-processing-system)  
-  A health-insurance payout engine. The rules are about 170 lines of plain Python with nothing from the web framework in them, covered by 74 tests across 94% of rule-engine paths, and the whole claim write sits inside one PostgreSQL function.
-
-- [chat-ai-app](https://github.com/Saurav02022/chat-ai-app)
-  A streaming chat app built on the Vercel AI SDK with OpenAI models. I have kept working on it since November 2024 — 208 commits across 201 separate days.
-
-- [ai-interview](https://github.com/Saurav02022/ai-interview)  
-  A mock interview platform with video calls, transcripts and AI feedback.
-
-- [resume-builder](https://github.com/Saurav02022/resume-builder)  
-  A resume tailoring tool for one job, with changes shown side by side. [Try it](https://resume-builder-saurav02022.vercel.app)
-
-- [linkedin-hashtag-refresh-engine-app](https://github.com/Saurav02022/linkedin-hashtag-refresh-engine-app)  
-  A small tool that drafts hashtag sets for LinkedIn posts. [Try it](https://ai-linkedin-hashtag-refresh-engine-app.vercel.app)
-
-- [financial-literacy-assistant](https://github.com/Saurav02022/financial-literacy-assistant)  
-  A budgeting assistant for beginners, built in a three-hour hackathon.
-
-## Open Source And Learning
-
-- Mentored 41 contributors across the open-source projects EduFlow AI and VidyAI++ at Social Summer of Code 2026, and filed 5 tracked issues on VidyAI++ including 44 TypeScript errors the build was hiding.
-- Contributed at Social Winter of Code 2026, with light and dark theming across 11 files in AlgoFi.
-- Solved 200+ DSA problems on LeetCode and takeUforward. LeetCode contest rating: 1,616.
-
-## Tech Stack
-
-**AI and LLM systems:** LLM evaluation, prompt engineering, structured outputs, response caching, queued inference, AI voice agents, LLM APIs (OpenAI, Gemini, DeepSeek).
-
-**Languages:** Python, TypeScript, JavaScript, SQL.
-
-**Backend:** FastAPI, Node.js, REST APIs, OpenAPI, asynchronous processing, Redis, message queues, SQLAlchemy, asyncpg, Alembic, JWT.
-
-**Frontend:** React, Next.js, Tailwind CSS.
-
-**Databases and infrastructure:** PostgreSQL, Supabase, Firestore, Docker, Terraform, GitHub Actions, CI/CD, GCP, Google Cloud Run, Vercel.
-
-**Testing and observability:** pytest, Vitest, Playwright, regression testing, Sentry, monitoring.
-
-## Education
-
-- MCA, Artificial Intelligence and Machine Learning, Indian Institute of Information Technology Ranchi, 2024-2026, GPA 8.0/10
-- Full-Stack Web Development, Masai School, 2022-2023, GPA 9/10
-- B.Sc. Mathematics (Honours), Munger University, 2019-2022
-
-[Portfolio](https://saurav02022.github.io) · [LinkedIn](https://linkedin.com/in/saurav02022) · [LeetCode](https://leetcode.com/u/Saurav02022) · [Email](mailto:sk729584@gmail.com)
+LLM evaluation, structured outputs, prompt engineering, OpenAI and Gemini APIs, Python, FastAPI, PostgreSQL, SQLAlchemy, Redis, TypeScript, React, Next.js, Docker, Terraform, GitHub Actions, GCP
