@@ -1,6 +1,6 @@
-# Saurav Kumar
+# Saurav Kumar, Applied AI Engineer
 
-Software Engineer, Applied AI. I took an AI reviewer from 52% to 81% agreement with teachers, then built the release gate that blocks any change dropping it below 78%.
+Software engineer in Mumbai, India, working on LLM evaluation, RAG and AI agents. I took an AI reviewer from 52% to 81% agreement with teachers, then built the release gate that blocks any change dropping it below 78%.
 
 [Portfolio](https://saurav02022.github.io) | [LinkedIn](https://linkedin.com/in/saurav02022) | [X](https://x.com/saurav02022) | [Email](mailto:sk729584@gmail.com)
 
