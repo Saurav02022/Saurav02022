@@ -20,6 +20,8 @@ Mumbai, since November 2024. [Shikha](https://shikha.ai) is an EdTech initiative
 - **Android app:** built the app for Sakhee, our AI teacher coach, on my own in React Native and shipped it to the [Play Store](https://play.google.com/store/apps/details?id=com.sakhee).
 - **Offline-safe recording:** built for 50 rural schools, so class audio isn't lost when the internet drops. Also found and fixed a silent bug that deleted recordings on Android before they were ever uploaded.
 
+**Working with people:** I work directly with our founder, CTO, product manager and designer on what to build, and have mentored two interns and a junior engineer.
+
 Colleagues have published two peer-reviewed papers on the platform: [CELDA 2025](https://doi.org/10.33965/celda2025_202509l042) and [Springer CCIS 2026](https://doi.org/10.1007/978-3-032-29791-4_25). They wrote the papers. My part is the engineering.
 
 ## Selected projects
